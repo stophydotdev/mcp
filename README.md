@@ -31,7 +31,7 @@ A new account starts with $2 of free balance, enough to read 2,000 pages. You do
 
 ### Claude Code
 
-Install the plugin to get the MCP server and [five skills](#skills) that show Claude how to use it. Inside Claude Code, run:
+Install the plugin, which adds the MCP server. Inside Claude Code, run:
 
 ```text
 /plugin install stophy --marketplace stophydotdev/mcp
@@ -39,7 +39,7 @@ Install the plugin to get the MCP server and [five skills](#skills) that show Cl
 
 Then run `/mcp`, choose Stophy and sign in.
 
-To add only the server, run these in your terminal:
+Or add the server without the plugin. Run these in your terminal:
 
 ```bash
 claude mcp add --transport http stophy https://mcp.stophy.dev/mcp
@@ -92,18 +92,6 @@ On a server or in CI, where nobody can open a browser, [use an API key](https://
 Ask your agent:
 
 > Use Stophy to find the Postgres 18 release notes and tell me what changed for indexes.
-
-## Skills
-
-The Claude plugin adds five skills. Claude picks one from what you ask, so you don't have to name it.
-
-| Skill | What it teaches Claude |
-| --- | --- |
-| [`stophy`](./skills/stophy/SKILL.md) | Which tool fits a link, a file or a whole site, and what to do when a call fails |
-| [`web-research`](./skills/web-research/SKILL.md) | Answer from primary sources and link every claim |
-| [`site-data`](./skills/site-data/SKILL.md) | Find the right site tool, run it and get every page of results |
-| [`use-browser`](./skills/use-browser/SKILL.md) | Fill in forms and click through pages, and ask you before it pays, sends or submits |
-| [`watch-for-changes`](./skills/watch-for-changes/SKILL.md) | Set up a monitor, and tell you what it costs first |
 
 ## Tools
 

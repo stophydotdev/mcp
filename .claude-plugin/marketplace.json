@@ -1,6 +1,6 @@
 {
   "name": "stophy-mcp",
-  "description": "Stophy's MCP server and skill for Claude.",
+  "description": "Stophy's MCP server for Claude.",
   "owner": { "name": "Stophy", "url": "https://stophy.dev" },
   "plugins": [
     {
