@@ -6,9 +6,7 @@
 
 <p align="center"><strong>Web scraping, search and browser automation for Claude, ChatGPT, Cursor and other AI agents.</strong></p>
 
-
-
-Stophy is a hosted MCP (Model Context Protocol) server that lets your AI agent use the web. It can search, read public pages and PDFs, get data from sites like YouTube, Amazon, Reddit and Google Maps, and work in a real browser.
+AI agents often get stuck on the web. A site blocks them, a PDF turns out to be a scan, or the data they need is buried in a page's HTML. Stophy is a hosted MCP (Model Context Protocol) server that gives your agent one place to search, read pages and documents, get data from sites like YouTube and Amazon, and use a real browser.
 
 There is nothing to install or run. Add one address and sign in:
 
@@ -20,14 +18,33 @@ A new account starts with $2 of free balance, enough to read 2,000 pages. You do
 
 ## Ask your agent
 
-- "Get the transcript of this YouTube video and list the main points."
-- "What do people on Reddit say about the Framework laptop?"
-- "Compare the prices and ratings of these three Amazon products."
-- "Find coffee shops in Austin rated 4.5 or higher on Google Maps."
-- "Read the PDF at this link and list every deadline."
-- "Read the Stripe webhook docs and write a handler for my app."
+| You ask | What happens |
+| --- | --- |
+| "List the main points of this YouTube video." | It gets the transcript and reads that |
+| "What do people complain about at this cafe on Google Maps?" | It finds the place, then reads its reviews |
+| "Read the PDF at this link and list every deadline." | It reads the pages, including scanned ones |
+| "What changed for indexes in Postgres 18?" | It searches, reads the release notes and links to them |
+| "Get me the price for 3 chairs from this quote form." | It fills in the form in a browser |
+| "Tell my webhook when this lamp drops below $100." | It checks the price on a schedule |
 
 ## Connect
+
+### Claude Code
+
+Install the plugin to get the MCP server and [five skills](#skills) that show Claude how to use it. Inside Claude Code, run:
+
+```text
+/plugin install stophy --marketplace stophydotdev/mcp
+```
+
+Then run `/mcp`, choose Stophy and sign in.
+
+To add only the server, run these in your terminal:
+
+```bash
+claude mcp add --transport http stophy https://mcp.stophy.dev/mcp
+claude mcp login stophy
+```
 
 ### Claude
 
@@ -45,23 +62,6 @@ On a Team or Enterprise plan, an owner adds the connector first.
 4. In a new chat, type `@` and choose Stophy.
 
 In a Business or Enterprise workspace, an admin may have to allow this first.
-
-### Claude Code
-
-Install the plugin to get the MCP server and [a skill](./skills/stophy/SKILL.md) that helps Claude pick the right tool. Inside Claude Code, run:
-
-```text
-/plugin install stophy --marketplace stophydotdev/mcp
-```
-
-Then run `/mcp`, choose Stophy and sign in.
-
-To add only the server, run these in your terminal:
-
-```bash
-claude mcp add --transport http stophy https://mcp.stophy.dev/mcp
-claude mcp login stophy
-```
 
 ### Codex
 
@@ -92,6 +92,18 @@ On a server or in CI, where nobody can open a browser, [use an API key](https://
 Ask your agent:
 
 > Use Stophy to find the Postgres 18 release notes and tell me what changed for indexes.
+
+## Skills
+
+The Claude plugin adds five skills. Claude picks one from what you ask, so you don't have to name it.
+
+| Skill | What it teaches Claude |
+| --- | --- |
+| [`stophy`](./skills/stophy/SKILL.md) | Which tool fits a link, a file or a whole site, and what to do when a call fails |
+| [`web-research`](./skills/web-research/SKILL.md) | Answer from primary sources and link every claim |
+| [`site-data`](./skills/site-data/SKILL.md) | Find the right site tool, run it and get every page of results |
+| [`use-browser`](./skills/use-browser/SKILL.md) | Fill in forms and click through pages, and ask you before it pays, sends or submits |
+| [`watch-for-changes`](./skills/watch-for-changes/SKILL.md) | Set up a monitor, and tell you what it costs first |
 
 ## Tools
 
@@ -124,7 +136,7 @@ Site tools return a site's data as clean fields, so your agent doesn't have to p
 
 ## Pricing
 
-[See all prices](https://docs.stophy.dev/pricing).
+You pay for each call from your balance. [See all prices](https://docs.stophy.dev/pricing).
 
 ## Privacy
 
