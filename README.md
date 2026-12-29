@@ -1,24 +1,35 @@
 # Stophy MCP
 
-**Search, read, and act on the web.**
-
-An agent that needs the live web usually needs a search tool, a scraper and a browser, each with its own key, bill and failure modes. Stophy is one API, one key and one prepaid balance for all three, and this MCP server gives your client all of them. You pay per call. Reading a page costs $1 per 1,000, and there are no plans.
-
-- **Search** the web, news, images, papers and YouTube in one call.
-- **Read any page** as Markdown, HTML, links, a screenshot or JSON.
-- **Crawl and map** a site's URLs, or read the whole site in the background.
-- **Extract** the fields you name, each checked against the page.
-- **Site parsers** return structured data from Amazon, Reddit, LinkedIn, Google Maps and more.
-- **Cloud browser and tasks** run a real browser that fills forms and clicks through a site for you.
+Give your agent the live web: search it, read any page, get data from sites like Amazon and Reddit, and use a real browser. One address, one API key.
 
 ## Connect
 
-Use `https://mcp.stophy.dev/mcp` in a client that supports remote MCP, and sign in when it opens the browser. [Remote setup](https://docs.stophy.dev/install-mcp)
+1. [Get an API key](https://stophy.dev/signup) and set it as `STOPHY_API_KEY`.
+2. Add the server to your client. In Claude Code:
 
-For a client that starts a local server, run `stophy mcp`. The source and the setup guide for each client are in [stophydotdev/stophy](https://github.com/stophydotdev/stophy/tree/main/mcp).
+   ```bash
+   claude mcp add --transport http stophy https://mcp.stophy.dev/mcp \
+     --header "Authorization: Bearer $STOPHY_API_KEY"
+   ```
 
-## More
+The [setup page](https://docs.stophy.dev/install-mcp) has the steps for Codex, Cursor, OpenCode and other clients.
 
-[Website](https://stophy.dev) · [Docs](https://docs.stophy.dev) · [Pricing](https://docs.stophy.dev/account/pricing) · [Get a key](https://stophy.dev/signup)
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| `search` | Searches the web, news or images, and finds [site tools](https://docs.stophy.dev/site-tools) |
+| `scrape` | Reads one page, or runs a site tool |
+| `map` | Lists a site's pages |
+| `crawl` | Starts, checks or stops a crawl |
+| `parse` | Reads a PDF, Word file or other document at a link |
+| `browser_open`, `browser_act`, `browser_close` | Opens a real browser, takes steps in it and closes it |
+| `monitor` | Creates, lists or deletes monitors, which tell you when a page or search changes |
+
+You pay per call, at the [same prices as the API](https://docs.stophy.dev/pricing). Reading 1,000 pages costs $1.
+
+## Links
+
+[Docs](https://docs.stophy.dev) · [CLI and SDKs](https://github.com/stophydotdev/stophy) · [Website](https://stophy.dev)
 
 MIT licensed.
