@@ -48,6 +48,16 @@ In a Business or Enterprise workspace, an admin may have to allow this first.
 
 ### Claude Code
 
+Install the plugin to get the MCP server and [a skill](./skills/stophy/SKILL.md) that helps Claude pick the right tool. Inside Claude Code, run:
+
+```text
+/plugin install stophy --marketplace stophydotdev/mcp
+```
+
+Then run `/mcp`, choose Stophy and sign in.
+
+To add only the server, run these in your terminal:
+
 ```bash
 claude mcp add --transport http stophy https://mcp.stophy.dev/mcp
 claude mcp login stophy
@@ -115,6 +125,10 @@ Site tools return a site's data as clean fields, so your agent doesn't have to p
 ## Pricing
 
 [See all prices](https://docs.stophy.dev/pricing).
+
+## Privacy
+
+The Claude plugin has no hooks or scripts and runs nothing on your computer. When Claude calls a Stophy tool, what it sends (a query, a link, or steps for a browser) goes to `mcp.stophy.dev`, and Stophy fetches the pages you asked for. See the [privacy policy](https://stophy.dev/privacy) and [terms](https://stophy.dev/tos).
 
 ## Links
 
