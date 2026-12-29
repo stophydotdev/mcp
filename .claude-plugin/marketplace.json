@@ -6,7 +6,7 @@
     {
       "name": "stophy",
       "source": "./",
-      "description": "Web search, web scraping, site data and real browsers for AI agents."
+      "description": "Web scraping & browser API for AI agents."
     }
   ]
 }

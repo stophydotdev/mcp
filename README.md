@@ -4,7 +4,7 @@
 
 <h1 align="center">Stophy MCP Server</h1>
 
-<p align="center"><strong>Web scraping, search and browser automation for Claude, ChatGPT, Cursor and other AI agents.</strong></p>
+<p align="center"><strong>Web scraping & browser API for AI agents.</strong></p>
 
 AI agents often get stuck on the web. A site blocks them, a PDF turns out to be a scan, or the data they need is buried in a page's HTML. Stophy is a hosted MCP (Model Context Protocol) server that gives your agent one place to search, read pages and documents, get data from sites like YouTube and Amazon, and use a real browser.
 
@@ -81,9 +81,60 @@ Add this to `~/.cursor/mcp.json`, then sign in from Cursor's MCP settings:
 }
 ```
 
-### VS Code, Windsurf, OpenCode and others
+### VS Code
 
-Add the address, then sign in when your browser opens. The [setup guide](https://docs.stophy.dev/install-mcp) has the steps for each app.
+1. Open the Command Palette and run **Chat: Install Plugin from Source**.
+2. Paste `https://github.com/stophydotdev/mcp`.
+3. Sign in when your browser opens.
+
+### GitHub Copilot CLI
+
+```bash
+copilot plugin marketplace add stophydotdev/mcp
+copilot plugin install stophy@stophy-mcp
+```
+
+Then run `/mcp auth stophy` inside Copilot to sign in.
+
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/stophydotdev/mcp
+```
+
+Then run `/mcp auth stophy` inside Gemini to sign in.
+
+### OpenCode
+
+```bash
+opencode mcp add stophy --url https://mcp.stophy.dev/mcp
+opencode mcp auth stophy
+```
+
+### Kiro
+
+1. In the Powers panel, choose **Add Custom Power**, then **Import power from a repository URL**.
+2. Paste `https://github.com/stophydotdev/mcp` and choose **Install**.
+
+### Qwen Code
+
+```bash
+qwen mcp add --transport http stophy https://mcp.stophy.dev/mcp
+```
+
+Then run `/mcp` inside Qwen Code, choose Stophy, then **Authenticate**.
+
+### Factory Droid
+
+```bash
+droid plugin marketplace add https://github.com/stophydotdev/mcp
+droid plugin install stophy@stophy-mcp
+droid mcp auth
+```
+
+### Windsurf and others
+
+Add the address, then sign in when your browser opens. The [setup guide](https://docs.stophy.dev/install-mcp) has steps for more apps.
 
 On a server or in CI, where nobody can open a browser, [use an API key](https://docs.stophy.dev/install-mcp#use-an-api-key).
 

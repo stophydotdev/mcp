@@ -1,7 +1,7 @@
 {
   "name": "stophy",
   "version": "1.0.0",
-  "description": "Web search, web scraping, site data and real browsers for AI agents.",
+  "description": "Web scraping & browser API for AI agents.",
   "mcpServers": {
     "stophy": {
       "type": "http",

@@ -1,7 +1,7 @@
 {
   "name": "stophy",
-  "version": "1.0.9",
-  "description": "Web search, web scraping, site data and real browsers for AI agents.",
+  "version": "1.0.10",
+  "description": "Web scraping & browser API for AI agents.",
   "author": {
     "name": "Stophy"
   },
@@ -24,10 +24,7 @@
   "logo": "assets/logo.svg",
   "mcpServers": {
     "stophy": {
-      "url": "https://mcp.stophy.dev/mcp",
-      "headers": {
-        "Authorization": "Bearer ${env:STOPHY_API_KEY}"
-      }
+      "url": "https://mcp.stophy.dev/mcp"
     }
   }
 }
