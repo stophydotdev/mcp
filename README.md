@@ -4,13 +4,9 @@
 
 <h1 align="center">Stophy MCP Server</h1>
 
-<p align="center"><strong>Web scraping, web search and browser automation for Claude, ChatGPT, Cursor and other AI agents.</strong></p>
+<p align="center"><strong>Web scraping, search and browser automation for Claude, ChatGPT, Cursor and other AI agents.</strong></p>
 
-<p align="center">
-  <a href="https://cursor.com/en/install-mcp?name=stophy&config=eyJ1cmwiOiJodHRwczovL21jcC5zdG9waHkuZGV2L21jcCJ9"><img src="https://img.shields.io/badge/Add_to-Cursor-0d0d0e?style=for-the-badge" alt="Add Stophy to Cursor" /></a>
-  <a href="https://vscode.dev/redirect/mcp/install?name=stophy&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.stophy.dev%2Fmcp%22%7D"><img src="https://img.shields.io/badge/Add_to-VS_Code-0d0d0e?style=for-the-badge" alt="Add Stophy to VS Code" /></a>
-  <a href="#connect"><img src="https://img.shields.io/badge/Set_up-Claude,_ChatGPT_and_more-f5d90a?style=for-the-badge" alt="Set up Stophy in Claude, ChatGPT and other apps" /></a>
-</p>
+
 
 Stophy is a hosted MCP (Model Context Protocol) server that lets your AI agent use the web. It can search, read public pages and PDFs, get data from sites like YouTube, Amazon, Reddit and Google Maps, and work in a real browser.
 
@@ -118,18 +114,7 @@ Site tools return a site's data as clean fields, so your agent doesn't have to p
 
 ## Pricing
 
-You pay for what you use, with no subscription. Errors are free.
-
-| What you use | Price |
-| --- | --- |
-| Read a page as Markdown | $1 per 1,000 pages |
-| Read a page as JSON | $8 per 1,000 pages |
-| Run a site tool | $1 per 1,000 calls |
-| Search | $1 per 1,000 searches, for each source and each 10 results |
-| Read a PDF | $1 per 1,000 pages |
-| Use a real browser | $0.06 an hour, plus $0.20 per GB of traffic |
-
-Reading through a premium or residential proxy costs more. [See all prices](https://docs.stophy.dev/pricing).
+[See all prices](https://docs.stophy.dev/pricing).
 
 ## Links
 
