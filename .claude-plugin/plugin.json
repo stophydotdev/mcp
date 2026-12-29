@@ -1,0 +1,20 @@
+{
+  "name": "stophy",
+  "displayName": "Stophy",
+  "version": "1.0.0",
+  "description": "Web scraping & browser API for AI agents.",
+  "author": {
+    "name": "Stophy",
+    "email": "support@stophy.dev",
+    "url": "https://stophy.dev"
+  },
+  "homepage": "https://docs.stophy.dev/install-mcp",
+  "repository": "https://github.com/stophydotdev/mcp",
+  "license": "MIT",
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://docs.stophy.dev/install-mcp",
+  "supportUrl": "mailto:support@stophy.dev",
+  "privacyPolicyUrl": "https://stophy.dev/privacy",
+  "termsOfServiceUrl": "https://stophy.dev/tos",
+  "keywords": ["mcp", "web-data", "search", "scrape", "crawl", "browser"]
+}

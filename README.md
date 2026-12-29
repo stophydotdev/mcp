@@ -4,11 +4,9 @@
 
 <h1 align="center">Stophy MCP Server</h1>
 
-<p align="center"><strong>Web scraping, search and browser automation for Claude, ChatGPT, Cursor and other AI agents.</strong></p>
+<p align="center"><strong>Web scraping & browser API for AI agents.</strong></p>
 
-
-
-Stophy is a hosted MCP (Model Context Protocol) server that lets your AI agent use the web. It can search, read public pages and PDFs, get data from sites like YouTube, Amazon, Reddit and Google Maps, and work in a real browser.
+AI agents often get stuck on the web. A site blocks them, a PDF turns out to be a scan, or the data they need is buried in a page's HTML. Stophy is a hosted MCP (Model Context Protocol) server that gives your agent one place to search, read pages and documents, get data from sites like YouTube and Amazon, and use a real browser.
 
 There is nothing to install or run. Add one address and sign in:
 
@@ -20,14 +18,33 @@ A new account starts with $2 of free balance, enough to read 2,000 pages. You do
 
 ## Ask your agent
 
-- "Get the transcript of this YouTube video and list the main points."
-- "What do people on Reddit say about the Framework laptop?"
-- "Compare the prices and ratings of these three Amazon products."
-- "Find coffee shops in Austin rated 4.5 or higher on Google Maps."
-- "Read the PDF at this link and list every deadline."
-- "Read the Stripe webhook docs and write a handler for my app."
+| You ask | What happens |
+| --- | --- |
+| "List the main points of this YouTube video." | It gets the transcript and reads that |
+| "What do people complain about at this cafe on Google Maps?" | It finds the place, then reads its reviews |
+| "Read the PDF at this link and list every deadline." | It reads the pages, including scanned ones |
+| "What changed for indexes in Postgres 18?" | It searches, reads the release notes and links to them |
+| "Get me the price for 3 chairs from this quote form." | It fills in the form in a browser |
+| "Tell my webhook when this lamp drops below $100." | It checks the price on a schedule |
 
 ## Connect
+
+### Claude Code
+
+Install the plugin, which adds the MCP server. Inside Claude Code, run:
+
+```text
+/plugin install stophy --marketplace stophydotdev/mcp
+```
+
+Then run `/mcp`, choose Stophy and sign in.
+
+Or add the server without the plugin. Run these in your terminal:
+
+```bash
+claude mcp add --transport http stophy https://mcp.stophy.dev/mcp
+claude mcp login stophy
+```
 
 ### Claude
 
@@ -45,13 +62,6 @@ On a Team or Enterprise plan, an owner adds the connector first.
 4. In a new chat, type `@` and choose Stophy.
 
 In a Business or Enterprise workspace, an admin may have to allow this first.
-
-### Claude Code
-
-```bash
-claude mcp add --transport http stophy https://mcp.stophy.dev/mcp
-claude mcp login stophy
-```
 
 ### Codex
 
@@ -71,9 +81,60 @@ Add this to `~/.cursor/mcp.json`, then sign in from Cursor's MCP settings:
 }
 ```
 
-### VS Code, Windsurf, OpenCode and others
+### VS Code
 
-Add the address, then sign in when your browser opens. The [setup guide](https://docs.stophy.dev/install-mcp) has the steps for each app.
+1. Open the Command Palette and run **Chat: Install Plugin from Source**.
+2. Paste `https://github.com/stophydotdev/mcp`.
+3. Sign in when your browser opens.
+
+### GitHub Copilot CLI
+
+```bash
+copilot plugin marketplace add stophydotdev/mcp
+copilot plugin install stophy@stophy-mcp
+```
+
+Then run `/mcp auth stophy` inside Copilot to sign in.
+
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/stophydotdev/mcp
+```
+
+Then run `/mcp auth stophy` inside Gemini to sign in.
+
+### OpenCode
+
+```bash
+opencode mcp add stophy --url https://mcp.stophy.dev/mcp
+opencode mcp auth stophy
+```
+
+### Kiro
+
+1. In the Powers panel, choose **Add Custom Power**, then **Import power from a repository URL**.
+2. Paste `https://github.com/stophydotdev/mcp` and choose **Install**.
+
+### Qwen Code
+
+```bash
+qwen mcp add --transport http stophy https://mcp.stophy.dev/mcp
+```
+
+Then run `/mcp` inside Qwen Code, choose Stophy, then **Authenticate**.
+
+### Factory Droid
+
+```bash
+droid plugin marketplace add https://github.com/stophydotdev/mcp
+droid plugin install stophy@stophy-mcp
+droid mcp auth
+```
+
+### Windsurf and others
+
+Add the address, then sign in when your browser opens. The [setup guide](https://docs.stophy.dev/install-mcp) has steps for more apps.
 
 On a server or in CI, where nobody can open a browser, [use an API key](https://docs.stophy.dev/install-mcp#use-an-api-key).
 
@@ -114,7 +175,11 @@ Site tools return a site's data as clean fields, so your agent doesn't have to p
 
 ## Pricing
 
-[See all prices](https://docs.stophy.dev/pricing).
+You pay for each call from your balance. [See all prices](https://docs.stophy.dev/pricing).
+
+## Privacy
+
+The Claude plugin has no hooks or scripts and runs nothing on your computer. When Claude calls a Stophy tool, what it sends (a query, a link, or steps for a browser) goes to `mcp.stophy.dev`, and Stophy fetches the pages you asked for. See the [privacy policy](https://stophy.dev/privacy) and [terms](https://stophy.dev/tos).
 
 ## Links
 

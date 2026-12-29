@@ -1,0 +1,12 @@
+{
+  "name": "stophy-mcp",
+  "description": "Stophy's MCP server for Claude.",
+  "owner": { "name": "Stophy", "url": "https://stophy.dev" },
+  "plugins": [
+    {
+      "name": "stophy",
+      "source": "./",
+      "description": "Web scraping & browser API for AI agents."
+    }
+  ]
+}

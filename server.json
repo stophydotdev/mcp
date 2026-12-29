@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.stophydotdev/mcp",
   "title": "Stophy",
-  "description": "Web search, web scraping, site data and real browsers for AI agents.",
-  "version": "2.0.0",
+  "description": "Web scraping & browser API for AI agents.",
+  "version": "2.2.0",
   "websiteUrl": "https://docs.stophy.dev/install-mcp",
   "repository": {
     "url": "https://github.com/stophydotdev/mcp",
